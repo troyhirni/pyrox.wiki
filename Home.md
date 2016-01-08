@@ -8,6 +8,6 @@ The contents are determined by whatever's on my mind. What's currently on my min
 
 
 **Packages**
-* [pyrox.base](https://github.com/troyhirni/pyrox/wiki/pyrox-base)
+* [pyrox.base](https://github.com/troyhirni/pyrox/wiki/pyrox.base)
 
 

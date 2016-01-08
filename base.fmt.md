@@ -13,13 +13,13 @@ The base.fmt module defines classes that are preset to provide text in a specifi
     
     # use output() to display formatted result
     catlist = ["felix", "the", "cat", "list"]
-    j.output({"favoriteCatList" : catlist})
+    j.output(catlist)
     
     
     # json display formatting
     jf = fmt.JFormat()
     pretty = jf({"favoriteCatList" : catlist})
-    print pretty
+    print (pretty)
     
     # grid example
     g = fmt.Grid(sep='    ')

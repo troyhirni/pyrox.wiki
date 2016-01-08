@@ -7,4 +7,9 @@ The fmt module defines classes that are preset to provide text in a specific for
     from pyrox.base import fmt
     
     # test json formatting
-    j = fmt.JSON([1,2,3,4]
+    j = fmt.JSON()
+    
+    # return data in text format
+    t1 = j([1,2,3,'Go!']
+    print t
+

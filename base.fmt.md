@@ -1,6 +1,4 @@
-## pyrox base package
-
-The fmt module defines classes that are preset to provide text in a specific format. The idea is to create and store a formatting object, then pass data to it for consistent display.
+The base.fmt module defines classes that are preset to provide text in a specific format. The idea is to create and store a formatting object, then pass data to it for translation to text or for display.
 
 ### Examples
 
@@ -13,7 +11,7 @@ The fmt module defines classes that are preset to provide text in a specific for
     t1 = j([1,2,3,'Go!'])
     print (t1)
     
-    # use output() to print
+    # use output() to display formatted result
     catlist = ["felix", "the", "cat", "list"]
     j.output({"favoriteCatList" : catlist})
     

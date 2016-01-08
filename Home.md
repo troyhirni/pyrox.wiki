@@ -19,11 +19,11 @@ The base package is intended to provide very basic data and functionality.
 
 ### Modules
 
-* [base.fmt](https://github.com/troyhirni/pyrox/wiki/base.fmt) - provides classes that return text and data in basic python formatting, json, and other useful formats
-* base.fs - basic file system functionality with Dir, File and Zip classes
-* base.prompt - command line input
-* base.scan - complex text or byte scanning
-* base.text - utility text object for unicode text and encoded bytes, with basic encoding detection
-* base.udata - extended Unicode Database information access
-* base.url - parse or open urls
+* [base.fmt](https://github.com/troyhirni/pyrox/wiki/base.fmt) provides classes that return text and data in basic python formatting, json, and other useful formats
+* [base.fs](https://github.com/troyhirni/pyrox/wiki/base.fs) basic file system functionality with Dir, File and Zip classes
+* [base.prompt] command line input
+* [base.scan] complex text or byte scanning
+* [base.text] utility text object for unicode text and encoded bytes, with basic encoding detection
+* [base.udata] extended Unicode Database information access
+* [base.url] parse or open urls
 

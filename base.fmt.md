@@ -24,4 +24,7 @@ The base.fmt module defines classes that are preset to provide text in a specifi
     # grid example
     g = fmt.Grid(sep='    ')
     g.output( [[1,2,3,9999999], ["one","two","three","NINES!"]] )
+    
+    # -- done ---
+    
 

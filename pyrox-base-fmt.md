@@ -6,10 +6,24 @@ The fmt module defines classes that are preset to provide text in a specific for
 
     from pyrox.base import fmt
     
-    # test json formatting
+    # json formatting
     j = fmt.JSON()
     
     # return data in text format
     t1 = j([1,2,3,'Go!'])
     print (t1)
+    
+    # use output() to print
+    catlist = ["felix", "the", "cat", "list"]
+    j.output({"favoriteCatList" : catlist})
+    
+    
+    # json display formatting
+    jf = fmt.JFormat()
+    pretty = jf({"favoriteCatList" : catlist})
+    print pretty
+    
+    # grid example
+    g = fmt.Grid(sep='    ')
+    g.output( [[1,2,3,9999999], ["one","two","three","NINES!"]] )
 

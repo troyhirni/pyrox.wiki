@@ -1,6 +1,5 @@
-##base.fs module
 
-The fs module defines classes for dealing with the file system.
+The base.fs module defines classes for dealing with the file system.
 
 ### Examples
 

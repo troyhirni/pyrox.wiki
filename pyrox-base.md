@@ -10,7 +10,7 @@ The base package is intended to provide very basic data and functionality.
 
 
 **Modules**
-* fmt - provides classes that return text and data in basic python formatting, json, and other useful formats
+* [[fmt]|https://github.com/troyhirni/pyrox/wiki/pyrox-base-fmt] - provides classes that return text and data in basic python formatting, json, and other useful formats
 * fs - basic file system functionality with Dir, File and Zip classes
 * prompt - command line input
 * scan - complex text or byte scanning

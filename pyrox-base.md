@@ -2,10 +2,12 @@
 
 The base package is intended to provide very basic data and functionality.
 
+
 **Package Goals:**
-* relies only on built-in modules and functions
-* works in both python 2 and 3
-* gives special attention to unicode issues
+* rely only on built-in python modules and functions
+* work in both python 2 and 3
+* give special attention to unicode issues
+
 
 **Modules**
 * fmt - provides classes that return text and data in basic python formatting, json, and other useful formats

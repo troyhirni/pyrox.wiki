@@ -7,6 +7,6 @@ The contents of pyrox are subject to frequent and sweeping changes. If I ever co
 The contents are determined by whatever's on my mind. What's currently on my mind is an attempt to import code I've written in the past into the pyro project, and to structure that imported code is such a way as to be easy to understand and fun to use both in the interpreter and as part of larger projects. Oh.. and from the command line (though I haven't started addressing that yet).
 
 
-**Packages
-* [[base][pyrox-base]
+**Packages**
+* ([[base][pyrox-base]])
 

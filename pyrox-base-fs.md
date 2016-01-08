@@ -12,7 +12,7 @@ The fs module defines classes for dealing with the file system.
     
     # create a file to write/read
     f = d.file('my-sample-utf16.txt')
-    if not fname in d.ls():
+    if not f.exists():
       f.write(u"Hi, I'm utf16 text!", encoding='utf_16')
     
     # now read your file

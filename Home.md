@@ -7,7 +7,21 @@ The contents of pyrox are subject to frequent and sweeping changes. If I ever co
 The contents are determined by whatever's on my mind. What's currently on my mind is an attempt to import code I've written in the past into the pyro project, and to structure that imported code is such a way as to be easy to understand and fun to use both in the interpreter and as part of larger projects. Oh.. and from the command line (though I haven't started addressing that yet).
 
 
-**Packages**
-* [pyrox.base](https://github.com/troyhirni/pyrox/wiki/pyrox.base)
+##pyrox.base package
+The base package is intended to provide very basic data and functionality.
 
+Package Goals:
+
+rely only on built-in python modules and functions
+work in both python 2 and 3
+give special attention to unicode issues
+Modules
+
+fmt - provides classes that return text and data in basic python formatting, json, and other useful formats
+fs - basic file system functionality with Dir, File and Zip classes
+prompt - command line input
+scan - complex text or byte scanning
+text - utility text object for unicode text and encoded bytes, with basic encoding detection
+udata - extended Unicode Database information access
+url - parse or open urls
 

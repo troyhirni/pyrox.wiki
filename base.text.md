@@ -1,6 +1,6 @@
 Provides a simple Text class that stores its encoding along with the text. This is probably useless to most people, but I've found need of it, so others may, too.
 
-**Example**
+**Examples - Text**
 
     from pyrox.base import text
     t = text.Text('Hello, World!', encoding='utf_16')
@@ -18,9 +18,9 @@ Provides a simple Text class that stores its encoding along with the text. This 
     t3.encoding
     
     # you can also pass a unicode string without specifying encoding
-    tu = text.Text(u'Kids prefer cheese over green fried spinach.')
+    tu = text.Text(u'Kids prefer cheese over fried green spinach.')
     
     # note that in this case, encoding defaults to DEF_ENCODE (utf-8)
     tu.encoding
     
-    #
+

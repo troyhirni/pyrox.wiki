@@ -23,4 +23,10 @@ Provides a simple Text class that stores its encoding along with the text. This 
     # note that in this case, encoding defaults to DEF_ENCODE (utf-8)
     tu.encoding
     
+    # However.... you can pass an encoding with your unicode string to control
+    #             the encoding of bytes.
+    tu2 = text.Text(u'I want utf_32 bytes!', encoding='utf_32')
+    tu2.encoding
+    
+    #
 

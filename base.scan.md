@@ -8,13 +8,13 @@ Pass a byte or unicode string to the scan.scan() method, and a scanner object of
 
     from pyrox.base import scan
     s = scan.scan(u'1-1 was a race horse; 2-2 was one, too!')
-    s.cur
-    s.cat
-    s.next()
-    s.move(2)
-    s.passwhite()
-    s.rest
-    s.seek(';')
+    s.cur # return the current character
+    s.cat # return the current character's unicode category 
+    s.next() # return the current character and move forward by one
+    s.move(2) # move forward by two characters
+    s.passwhite() # move forward to the next non-white character
+    s.rest # return text from the current position
+    s.seek(';') # move forward to the next occurrence of ';'
     s.rest
     
 

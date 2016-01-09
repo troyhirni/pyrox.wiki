@@ -15,6 +15,7 @@ Currently, the only use for it is to detect whether a given character has a give
             r.append([p, udata.hasproperty(c, p), time.time()-t])
         
         return r
+        
     
     # format the results in a grid
     g = fmt.Grid(sep="   ")

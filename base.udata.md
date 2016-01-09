@@ -13,7 +13,6 @@ Currently, the only use for it is to detect whether a given character has a give
             time.sleep(0.01)
             t = time.time()
             r.append([p, udata.hasproperty(c, p), time.time()-t])
-        
         return r
         
     

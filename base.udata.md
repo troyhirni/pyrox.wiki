@@ -23,5 +23,3 @@ Function `hasproperty(chr, propname)` detects whether a given character has a gi
     g.output( propinfo(u'!') )
 
 
-Clearly, there are some hasproperty() checks that take longer than others, and they should be avoided when time is an issue and the number of characters being tested is large.
-

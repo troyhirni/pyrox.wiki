@@ -10,10 +10,17 @@ Provides a simple Text class that stores its encoding along with the text. This 
     
     # an example of automatic encoding detection; this works because there's a BOM in utf_16.
     t2 = text.Text( t.bytes )
+    t2.encoding
     print (t.text)
     
     # another example of encoding detection that relies on "charset=<encoding>"
     t3 = text.Text('<html><meta charset="utf-8"/></html>')
     t3.encoding
     
-
+    # you can also pass a unicode string without specifying encoding
+    tu = text.Text(u'Kids prefer cheese over green fried spinach.')
+    
+    # note that in this case, encoding defaults to DEF_ENCODE (utf-8)
+    tu.encoding
+    
+    #

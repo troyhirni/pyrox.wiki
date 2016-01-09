@@ -23,7 +23,7 @@ The base package is intended to provide very basic data and functionality.
 * [base.fs](https://github.com/troyhirni/pyrox/wiki/base.fs) basic file system functionality with Dir, File and Zip classes
 * [base.prompt](https://github.com/troyhirni/pyrox/wiki/base.prompt) command line input
 * [base.scan](https://github.com/troyhirni/pyrox/wiki/base.scan) text or byte scanning
-* [base.text] utility text object for unicode text and encoded bytes, with basic encoding detection
+* [base.text](https://github.com/troyhirni/pyrox/wiki/base.text) text object for unicode text and encoded bytes, with basic encoding detection
 * [base.udata](https://github.com/troyhirni/pyrox/wiki/base.udata) extended Unicode Database information access
 * [base.url](https://github.com/troyhirni/pyrox/wiki/base.url) parse or open urls
 

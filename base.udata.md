@@ -1,6 +1,6 @@
 Provides access to additional data from the [Unicode Character Database](http://www.unicode.org/ucd/).
 
-Currently, the only use for it is to detect whether a given character has a given property. There's a lot left to do, but I hope to provide a great deal more information than is available from python's unicodedata module.
+Function `hasproperty(chr, propname)` detects whether a given character has a given property.
 
 ##Example##
 

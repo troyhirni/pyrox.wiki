@@ -9,7 +9,7 @@ A useful utility for importing text, splitting it into arrays, and manipulating 
     r = url.open('ftp://ftp.ncdc.noaa.gov/pub/data/noaa/country-list.txt')
     
     # create a Query from the text at a url
-    q = pdq.Query(r.content)
+    q = pdq.Query(r.content, encoding=r.charset or 'utf-8')
     
     # take a peek at the top few lines of text
     q.peek()

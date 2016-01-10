@@ -20,7 +20,7 @@ A useful utility for importing text, splitting it into arrays, and manipulating 
     # peek is going to print each string, so it'll look the same as before
     q.peek(5)
     
-    # Get rid of any white lines. The where clause )below) is a callable;
+    # Get rid of any white lines. The where clause (below) is a callable;
     # r is an object representing the row; r.v is the value of the whole
     # row; the lambda returns True (delete me!) if the stripped row is ''.
     q.delete(where=lambda r: r.v.strip()=='')

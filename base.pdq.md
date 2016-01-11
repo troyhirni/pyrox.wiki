@@ -60,7 +60,7 @@ Here's an example that's maybe a little simpler and better-commented.
     # here (for update) each row will become a list with the two values.
     q.update(lambda r: [r.v[:12], r.v[12:]])
     
-    # Now the two column will need to have trailing spaces stripped.
+    # Now the second column will need to have trailing spaces stripped.
     # Also, you've probably noticed by now that these methods return self,
     # so append the peek() to the end of the statement.
     q.update(lambda r: [r.v[0].strip(), r.v[1].strip()]).peek()

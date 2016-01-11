@@ -1,7 +1,35 @@
-A useful utility for importing text, splitting it into arrays, and manipulating the data as needed. It's still a bit quirky, but I'm going to post the example anyway. I'll try to perfect it and add documentation soon.
+A useful utility for importing text, splitting it into arrays, and manipulating the data as needed.
 
 
-**Example**
+Here's how to import the bidi-brackets data from the unicode database text file.
+
+**Example 1**
+    
+    from pyrox.base import fs, pdq
+    import re
+
+    # import and massage data
+    q = pdq.Query(fs.File('~/data/ucd/BidiBrackets.txt').read(encoding='utf8'))
+    q.data = q.data.splitlines()
+    q.delete(where=lambda r: not r.v.strip())    # delete blank lines
+    q.delete(where=lambda r: r[0] == '#')        # delete comment lines
+    q.update(lambda r: re.split('(; | #)', r.v)) # split lines
+    
+    # select from q only the needed columns
+    o = q.select(lambda r: r.ii(0,2,4))
+    
+    # write structure in python code format to a text file
+    with fs.File('BidiBrackets.py.txt').open(mode='w') as fp:
+        fp.write("[\n")
+        for r in o.rows():
+                fp.write("\t[0x%s, 0x%s, '%s'],\n" % tuple(r.ii(0,1,2)))
+        fp.write("]\n")
+    
+
+
+Here's an example that's maybe a little simpler and better-commented.
+
+**Example 2**
     
     from pyrox.base import pdq, url
     

@@ -3,7 +3,7 @@ A useful utility for importing text, splitting it into arrays, and manipulating 
 
 **Example**
     
-    from base import pdq, url
+    from pyrox.base import pdq, url
     
     # get some data to work with
     r = url.open('ftp://ftp.ncdc.noaa.gov/pub/data/noaa/country-list.txt')

@@ -5,18 +5,20 @@ Here's how to import the bidi-brackets data from the unicode database text file.
 
 **Example 1**
     
-    from pyrox.base import fs, pdq
+    from pyrox.base import fs, pdq, url
     import re
 
     # import and massage data
-    q = pdq.Query(fs.File('~/data/ucd/BidiBrackets.txt').read(encoding='utf8'))
-    q.data = q.data.splitlines()
+    u = "ftp://www.unicode.org/Public/UCD/latest/ucd/BidiBrackets.txt"
+    q = pdq.Query(url.open(u).content)
+    q.splitlines()
     q.delete(where=lambda r: not r.v.strip())    # delete blank lines
     q.delete(where=lambda r: r[0] == '#')        # delete comment lines
     q.update(lambda r: re.split('(; | #)', r.v)) # split lines
     
     # select from q only the needed columns
     o = q.select(lambda r: r.ii(0,2,4))
+
     
     # write structure in python code format to a text file
     with fs.File('BidiBrackets.py.txt').open(mode='w') as fp:

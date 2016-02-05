@@ -19,6 +19,9 @@ The base package is intended to provide very basic data and functionality.
 
 ### Modules
 
+* [base](https://github.com/troyhirni/pyrox/wiki/base) includes basic functional needs, likely to be needed by many modules.
+* [base.database](https://github.com/troyhirni/pyrox/wiki/base.database) class wrapper for DB-API-2 database modules, meant to facilitate flexible use of various dbms.
+* [base.dom](https://github.com/troyhirni/pyrox/wiki/base.dom) a tolerant dom parser (partial implementation) intended mainly for data mining.
 * [base.fmt](https://github.com/troyhirni/pyrox/wiki/base.fmt) provides classes that return text and data in basic python formatting, json, and other useful formats
 * [base.fs](https://github.com/troyhirni/pyrox/wiki/base.fs) basic file system functionality with Dir, File and Zip classes
 * [base.pdq](https://github.com/troyhirni/pyrox/wiki/base.pdq) Python Data Query, to import unicode database data

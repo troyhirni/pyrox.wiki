@@ -26,10 +26,10 @@ sqlite3.conf
       "autoinit" : 1,
       "sql" : {
         "create" : [
-           "create table Test values (id, foo)"
+           "create table Test (id, foo)"
         ],
         "op" : {
-          "addfoo" : "insert into Test (?, ?)",
+          "addfoo" : "insert into Test values (?, ?)",
           "allfoo" : "select * from Test"
         }
       }
@@ -43,7 +43,7 @@ Here's python code to use it:
     # the "create" section of "sql" has been created
     db.query('select * from Test').fetchall()
     
-    # use the Database.opq() to execute an op query
+    # use the Database.opq() method to execute an op query
     db.opq('addfoo', (1, 'one'))
     db.opq('addfoo', (2, 'two'))
     db.commit()

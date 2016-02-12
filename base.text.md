@@ -3,7 +3,7 @@ Provides a simple Text class that stores its encoding along with the text. This 
 **Examples - Text**
 
     from pyrox.base import text
-    t = text.Text('Hello, World!', encoding='utf_16')
+    t = text.Text(u'Hello, World!', encoding='utf_16')
     t.encoding
     t.text
     t.bytes

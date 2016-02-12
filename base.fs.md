@@ -21,3 +21,10 @@ The base.fs module defines classes for dealing with the file system.
     f.read(mode='rb')
 
 
+### A Gzip example
+    
+    from pyrox.base import fs
+    gz = fs.Gzip('test.gz')
+    gz.write('hello, world!')
+    gz.read()
+    

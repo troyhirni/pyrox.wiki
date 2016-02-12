@@ -9,9 +9,9 @@ Function `hasproperty(chr, propname)` detects whether a given character has a gi
     
     def propinfo(c):
         r = [["PROPERTY","EXISTS","TIME-ELAPSED"]]
-        for p in udata.propnames():
+        for p in udata.PropList.keylist():
             t = time.time()
-            r.append([p, udata.hasproperty(c, p), time.time()-t])
+            r.append([p, udata.udata.PropList(p).match(c), time.time()-t])
         return r
         
     

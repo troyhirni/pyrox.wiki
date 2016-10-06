@@ -6,6 +6,7 @@ The interface is pretty limited, but it can be fun to use.
 
     from pyrox.base import prompt, fs
     p = prompt.Prompt(fs.Dir())
+    p.prompt()
     
 
 At this point you'll be presented with a prompt. Enter method names and their arguments. Commands you enter will be executed and the results printed.

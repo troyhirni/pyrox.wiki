@@ -25,6 +25,12 @@ The base.fmt module defines classes that are preset to provide text in a specifi
     g = fmt.Grid(sep='    ')
     g.output( [[1,2,3,9999999], ["one","two","three","NINES!"]] )
     
+
+    # table example
+    x = [1,2,3,4,5,6,7,8,9.10.11.12]
+    fmt.Table(width=3).output(x)
+    fmt.Table(width=4).output(x)
+
     # -- done ---
     
 

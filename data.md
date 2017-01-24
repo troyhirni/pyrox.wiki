@@ -104,15 +104,15 @@ OK, here's a picture...
     
     # now compare and return True of False
     return p.fn(lambda o: int(p.v[0]) < int(p.v[1]))
-		
-		
-		### Written as for a lambda (with the same param, p)
-		use=lambda r: r.split().lt(int(p[0]), int(p[1]))
-		
+    
+    
+    ### Written as for a lambda (with the same param, p)
+    use=lambda r: r.split().lt(int(p[0]), int(p[1]))
+    
 I like that keyword 'use' because it can indicate a boolean (do I use
 this row?) and a change in the data from 'unusable' status to a form
 in which I can actually use it.
 
 Time to test this!
-		
+
 

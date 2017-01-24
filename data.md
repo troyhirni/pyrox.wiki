@@ -18,7 +18,7 @@
 
 OK, now pretend this is really important data but you only want rows where the middle value is less than 4000. Remember... It's important!
 
-    c = cursor.Cursor(TESTDATA, where=lambda r: r.v < 4000.0)
+    c = cursor.Cursor(TESTDATA, where=lambda r: r.v[1] < 4000.0)
     
     # collect and display the data
     result = []

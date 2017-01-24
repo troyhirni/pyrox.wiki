@@ -85,5 +85,34 @@ seems more reasonable and self-documenting. I'd use `all` as the
 keyword and a callback as the value; the word 'all' indicates an act
 that doesn't make use of a 'where' clause.
 
-3. A new keyword that indicates both preprocessing and selection?
+3. A new keyword that indicates both preprocessing and selection? I 
+suppose it would save a little time - as much as it takes to get one
+callback going - that could really add up for large file input. Well,
+I'll have to do some benchmarking, I guess. I also need a keyword.
+Maybe 'import'? No, that belongs to python syntax... I'd rather avoid
+it. I guess 'proc' isn't too bad... or 'preproc'... but they don't
+indicate selection of the line for yielding.
+
+OK, here's a picture...
+
+    # written as normal code
+    p = Param("11 99 foo 2017-01-24 zoinks!")
+    
+    # this splits the actual p.v value - it's done, regardless of
+    # what else happens. it's 'preprocessed'
+    p.split()
+    
+    # now compare and return True of False
+    return p.fn(lambda o: int(p.v[0]) < int(p.v[1]))
+		
+		
+		### Written as for a lambda (with the same param, p)
+		use=lambda r: r.split().lt(int(p[0]), int(p[1]))
+		
+I like that keyword 'use' because it can indicate a boolean (do I use
+this row?) and a change in the data from 'unusable' status to a form
+in which I can actually use it.
+
+Time to test this!
+		
 

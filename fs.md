@@ -4,6 +4,11 @@
 
 File system features are implemented by the `fs` package.
 
+* [fspath](#fspath)
+
+
+
+
 ### `fs.Path`
 
 The `fs.Path` class implements features related to file system paths.

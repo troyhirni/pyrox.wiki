@@ -4,9 +4,9 @@
 
 File system features are implemented by the `fs` package.
 
-* [Path](#fspath)
-* [dir.Dir](#fsdir)
-* [file.File](#fsfile)
+* [Path](#path)
+* [dir.Dir](#dirdir)
+* [file.File](#filefile)
 
 
 
@@ -135,7 +135,7 @@ for the optional `path` argument, if given) is a mount point.
 
 
 
-### fs.Dir
+### dir.Dir
 
 The `fs.Dir` class implements features related to file system 
 directories. Some features are intended to be useful in scripts and 

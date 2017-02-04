@@ -1,4 +1,10 @@
 
+** this is currently just a scratch-pad **
+There's currently no doc here, just a few notes to myself.
+I plan to remove the notes and add documentation someday.
+To make up for it, enjoy these :dancing_women: 
+
+
 # data package
 
 

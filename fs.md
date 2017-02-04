@@ -5,9 +5,9 @@
 File system features are implemented by the `fs` package.
 
 * [Path](#fspath)
-* [Stream](#fsstream)
-* [Reader](#fsreader)
-* [Writer](#fswriter)
+  * [Stream](#fsstream)
+  * [Reader](#fsreader)
+  * [Writer](#fswriter)
 * [dir.Dir](#dirdirpath)
 * [file.File](#filefilefspath)
 

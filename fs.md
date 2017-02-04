@@ -4,16 +4,16 @@
 
 File system features are implemented by the `fs` package.
 
-* fs module
+* [fs module](#fs-module) - Basic file-system operations, io
   * [Path](#fspath)
   * [Stream](#fsstream)
   * [Reader](#fsreader)
   * [Writer](#fswriter)
   
-* dir module
+* [dir module](#fs-dir-module) - Manipulate/read directories
   * [dir.Dir](#dirdirpath)
 
-* file module
+* [file module](#fs-file-module) - Basic file io
   * [file.File](#filefilefspath)
 
 

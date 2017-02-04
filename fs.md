@@ -4,13 +4,24 @@
 
 File system features are implemented by the `fs` package.
 
-* [Path](#fspath)
+* fs module
+  * [Path](#fspath)
   * [Stream](#fsstream)
   * [Reader](#fsreader)
   * [Writer](#fswriter)
-* [dir.Dir](#dirdirpath)
-* [file.File](#filefilefspath)
+  
+* dir module
+  * [dir.Dir](#dirdirpath)
 
+* file module
+  * [file.File](#filefilefspath)
+
+
+
+## fs module
+
+The `fs` module contains the most basic necessities for finding and
+reading directories and files of any kind supported by the package.
 
 
 
@@ -260,10 +271,14 @@ Covers the typical stream writelines method.
 
 
 
+## fs.dir module
+
+The `fs.dir` module defines a `Dir` class that's useful for working 
+with directories and the files they contain. It's especially useful
+when used from the python interpreter.
 
 
-
-### dir.Dir([Path](#path))
+### dir.Dir([Path](#fspath))
 
 The `dir.Dir` class implements features related to file system 
 directories. Some features are intended to be useful in scripts and 
@@ -382,14 +397,18 @@ more information.
 
 
 
+## fs.file module
+
+The file module defines the `file.File` class, the base for other
+specialized classes within the fs package. A `File` object represents
+one file on disk. It provides open, read, write, and other features.
 
 
-
-### file.File(fs.[Path](#path))
+### file.File(fs.[Path](#fspath))
 
 The `File` class implements reading and writing of files. It's the 
 base for a set of subclasses that share a common interface for file
-operations. File is based on fs.[Path](#path), so all Path methods
+operations. File is based on fs.[Path](#fspath), so all Path methods
 and properties are available in a File object.
 
 

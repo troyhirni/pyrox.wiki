@@ -4,9 +4,12 @@
 
 File system features are implemented by the `fs` package.
 
-* [Path](#path)
-* [dir.Dir](#dirdir)
-* [file.File](#filefile)
+* [Path](#fspath)
+* [Stream](#fsstream)
+* [Reader](#fsreader)
+* [Writer](#fswriter)
+* [dir.Dir](#dirdirpath)
+* [file.File](#filefilefspath)
 
 
 
@@ -384,9 +387,6 @@ more information.
 
 ### file.File(fs.[Path](#path))
 
-Basic file wrapper.
-
-
 The `File` class implements reading and writing of files. It's the 
 base for a set of subclasses that share a common interface for file
 operations. File is based on fs.[Path](#path), so all Path methods
@@ -394,60 +394,53 @@ and properties are available in a File object.
 
 
 ##### reader(self, **k):
-	"""
-	Returns a basic stream `Reader` instance, defined in the fs.path
-	module. This `reader` method can be inherrited and used by any 
-	file type wrapper whose open method produces a file-like object.
-	Subclasses need only implement an open() method that returns a
-	stream with `read`, `readline` methods, a line generator property,
-	and support for iteration.
-	
-	All arguments are passed by keyword. Pass either:
-	 * stream - a stream object that implements read(), readline()  
-	            and the line generator;
-	 * mode   - override the default mode, "r"
-	
-	Additional keywords are passed to the open method of an object 
-	returned by the `File.opener` property. Such an opener will work
-	from the earliest versions of python using the file() constructor,
-	through the later versions using `open()` and `codecs.open()`, up
-	to the most recent versions, which use the `io.open()` method.
-	
-	As far as kwargs go, defaults will always work (and usually best)
-	for calls from project methods, so ftw it's usually just:
-			r = File("path.txt").reader()
-			r.read()
-	
-	Note, however, that some specialty classes (eg, from the `csv` 
-	and `tfile` modules) implement specialty readers that return 
-	python data objects (list, dict, etc...) so those will often need
-	to be handled differently. See the help for each `Reader`.
-	"""
-	stream = Base.kpop(k, 'stream')
-	if stream:
-		return Reader(stream)
-	else:
-		k.setdefault('mode', 'r')
-		return Reader(self.open(**k))
+
+Returns a basic stream `Reader` instance, defined in the fs.path
+module. This `reader` method can be inherrited and used by any 
+file type wrapper whose open method produces a file-like object.
+Subclasses need only implement an open() method that returns a
+stream with `read`, `readline` methods, a line generator property,
+and support for iteration.
+
+All arguments are passed by keyword. Pass either:
+ * stream - a stream object that implements read(), readline()  
+            and the line generator;
+ * mode   - override the default mode, "r"
+
+Additional keywords are passed to the open method of an object 
+returned by the `File.opener` property. Such an opener will work
+from the earliest versions of python using the file() constructor,
+through the later versions using `open()` and `codecs.open()`, up
+to the most recent versions, which use the `io.open()` method.
+
+As far as kwargs go, defaults will always work (and usually best)
+for calls from project methods, so ftw it's usually just:
+    r = File("path.txt").reader()
+    r.read()
+
+Note, however, that some specialty classes (eg, from the `csv` 
+and `tfile` modules) implement specialty readers that return 
+python data objects (list, dict, etc...) so those will often need
+to be handled differently. See the help for each `Reader`.
+
+    stream = Base.kpop(k, 'stream')
+    if stream:
+      return Reader(stream)
+    else:
+      k.setdefault('mode', 'r')
+      return Reader(self.open(**k))
 
 
 
 ##### writer(self, **k):
-	"""
-	Just like `reader` except that its default `mode` keyword value 
-	is "w" instead of "r", so it writes instead of reads.
-	
-	r = File('infile.txt').reader()
-	w = File('outfile.txt').writer()
-	w.write(r.read())
-	"""
-	stream = Base.kpop(k, 'stream')
-	if stream:
-		return Writer(stream)
-	else:
-		k.setdefault('mode', 'w')
-		return Writer(self.open(**k))
-	
+
+Just like `reader` except that its default `mode` keyword value 
+is "w" instead of "r", so it writes instead of reads.
+
+r = File('infile.txt').reader()
+w = File('outfile.txt').writer()
+w.write(r.read())
+
 
 
 ##### open(self, mode='r', **k):

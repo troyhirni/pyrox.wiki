@@ -107,7 +107,8 @@ Touch file at path. Arg times applies to os.utime().
 If `path` argument is a full file path, returns `path` value. 
 Otherwise, returns the given `path` relative to self.path.
 
-
+    p = fs.Path('~/test')
+    print (p.merge('testfile.txt'))
 
 
 #### os.path cover methods:
@@ -331,6 +332,10 @@ is specified.
 
 Return the first `lines` lines in the file `path`.
 
+    d = dir.Dir()
+    print (d.head('test.txt'))
+    print (d.head('test.gz'))
+    print (d.head('test.txt.tar.gz', member='test.txt')
 
 
 ##### read(self, path, **k):

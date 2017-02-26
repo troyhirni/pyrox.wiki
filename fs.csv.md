@@ -1,17 +1,15 @@
+The `ReadCoder()` class is a utility for reading streams even if you don't necessarily know whether the stream will produce bytes or unicode text.
+
+
 ```python
-
-
-
 
 from px.fs import csv
 import io
 
 
-
 # streams
 bstrm = lambda: io.BytesIO(b"1,2,3\n4,5,6\n7,8,9\n")
 ustrm = lambda: io.StringIO(u"1,2,3\n4,5,6\n7,8,9\n")
-
 
 
 #
@@ -50,7 +48,6 @@ rc.next()
 rc.read()
 
 
-
 #
 # CHECK CSV-READER
 #
@@ -74,7 +71,6 @@ r.next()
 
 r = csv.CSVReader(ustrm())
 r.next()
-
 
 
 #

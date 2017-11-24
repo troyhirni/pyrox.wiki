@@ -1,12 +1,12 @@
 
 
-## data.url
+## net.url
 
 Parse URLs; Retrieve and work with URL content.
 
 
 
-## data.url.UParse
+## net.url.UParse
 URL Parsing.
 
 
@@ -69,7 +69,7 @@ The response is wrapped in a UResponse object.
 
 
 
-## data.url.UResponse
+## net.url.UResponse
 Response object for the url.open() function.
 
 

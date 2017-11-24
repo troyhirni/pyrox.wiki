@@ -1,128 +1,133 @@
 
-** this is currently just a scratch-pad **
-There's currently no doc here, just a few notes to myself.
-I plan to remove the notes and add documentation someday.
-Until then, enjoy these :dancing_women: 
 
 
 # data package
 
+File system features are implemented by the `fs` package.
+
+* [data module](#data)
+  * [Cursor](#cursor)
+  * [Database](#database-module)
 
 
-### data.Cursor
 
-For these examples, use this random data:
 
+
+## data
+
+The `data` package contains modules that store, manipulate, and 
+analyze data in various formats.
+
+
+
+## cursor
+
+Under Construction.
+
+
+
+## database
+
+The data.database module defines a Database class that can provide 
+[Python Database API Specification v2.0](https://www.python.org/dev/peps/pep-0249/)
+access without limiting end users' choice to a specific DBMS.
+Software distributors can provide configuration files that allow for a
+variety of choices in which database to use.
+
+
+### database.Database
+
+The Database constructor accepts several argument sets.
+
+The simplest way to create a Database object is by passing the path
+(as a keyword argument) to a database file. Unless specified the 
+default dbms, sqlite3, will be selected. If the specified path does 
+not exist, a new database file will be created.
+
+    # create a database
+    from pyrox.data import database
+    db = database.Database(path="test.sqlite")
+
+
+
+##### __init__(self, config=None, *a, **k)
+    Pass a config dict with keys:
+     - module: a db-api module or module name (default: "sqlite3")
+     - args  : arguments to be passed to the open() method.
+     - path  : file path to the db file (if applicable); if included,
+               this value is prepended to args.
+    Or, pass the file path to the JSON or python text representation
+    of a dict containing such a configuration.
+
+
+##### __del__(self)
+    Close this database if open.
+
+
+##### close(self)
+    Close this database (if open).
+
+
+##### commit(self)
+    Commit current transactions.
+
+
+##### rollback(self)
+    Rollback current transactions.
     
-    import random
-    TESTDATA = [[random.random()*10000 for x in range(0,3)] for y in range(0,20)]
+
+##### config(self, config=None, *a, **k)
+    Return a config dict based on the common pyro(x) rules.
     
 
-    
-    from pyrox.data import cursor
-    c = cursor.Cursor(TESTDATA)
-    
-    # collect and display the data
-    result = []
-    
-    # loop through cursor showing param values and storing them in result
-    for prm in c:
-      print(prm.v)
-      result.append(prm.v)
-    
-
-##### select only lists where the 2nd value is less than 4000.
-
-    
-    c = cursor.Cursor(TESTDATA, where=lambda r: r.v[1] < 4000.0)
-    
-    # collect and display the data
-    result = []
-    
-    # loop through cursor showing param values and storing them in result
-    for prm in c:
-      print(prm.v)
-      result.append(prm.v)
+##### create(self)
+    Initialize database using "create" category of the sql dict
+    defined in config. This category is a list of sql statements
+    intended to define tables and indices, and to populate tables
+    if needed. Also creates a __corectl table with one field whose
+    value is set to the current __corectl version, 3.
 
 
-
-##### an example/test function
-
-    
-    def TEST(data=None, **k):
-      if 'file' in k:
-        with open(k['file']) as fp:
-          c = Cursor(fp)
-          for line in c.gen:
-            print ("%s : %s" % (str(line.i), line))
-      
-      else:
-        c = Cursor(data, **k)
-        for line in c.gen:
-          print ("%s : %s" % (str(line.i), line))
-    
-    
-    def TEST_GRID(r=10, c=3):
-      import random
-      return [
-        [random.random()*10000 for x in range(0,c)] for y in range(0,r)
-      ]
-    
-    TEST(TEST_GRID)
-    
+##### cursor(self)
 
 
-### IDEA:
-
-##### Maybe the Cursor needs some kind of preprocessing command.
-When text is imported line by line, especially for a large - for 
-example, csv - file, the where=lambda won't be able to assess the
-individual fields without first parsing the line to break it into
-individual fields. Right? So there are three choices:
-
-1. split the line, clean it up, convert the text representations of
-numbers, dates, etc... to their corresponding comparison values, and
-then do the comparison to determine whether the to select that line
-to be "yielded" by the generator. But should the where clause be
-responsible for initialization of the raw data? Isn't that a lot to
-ask people to put into a single lambda? Even if it's not, I find the
-idea somehow off-putting.
-
-2. send an additional keyword arg to the cursor in cases where the 
-data needs some preprocessing; let that callback pre-process each 
-line first, before the where callback has a chance to see it; This
-seems more reasonable and self-documenting. I'd use `all` as the
-keyword and a callback as the value; the word 'all' indicates an act
-that doesn't make use of a 'where' clause.
-
-3. A new keyword that indicates both preprocessing and selection? I 
-suppose it would save a little time - as much as it takes to get one
-callback going - that could really add up for large file input. Well,
-I'll have to do some benchmarking, I guess. I also need a keyword.
-Maybe 'import'? No, that belongs to python syntax... I'd rather avoid
-it. I guess 'proc' isn't too bad... or 'preproc'... but they don't
-indicate selection of the line for yielding.
-
-OK, here's a picture...
-
-    # written as normal code
-    p = Param("11 99 foo 2017-01-24 zoinks!")
-    
-    # this splits the actual p.v value - it's done, regardless of
-    # what else happens. it's 'preprocessed'
-    p.split()
-    
-    # now compare and return True of False
-    return p.fn(lambda o: int(p.v[0]) < int(p.v[1]))
-    
-    
-    ### Written as for a lambda (with the same param, p)
-    use=lambda r: r.split().lt(int(p[0]), int(p[1]))
-    
-I like that keyword 'use' because it can indicate a boolean (do I use
-this row?) and a change in the data from 'unusable' status to a form
-in which I can actually use it.
-
-Time to test this!
+##### execute(self, *args)
+    Execute a query; all arguments are passed directly to the DB-API-2
+    execute() method for the currently open database.
 
 
+##### open(self, **kwargs)
+    Open database using preconfigured arguments and optional kwargs.
+
+
+##### opq(self, qname, *args)
+    Pass query name as defined in config in the 'op' section, and 
+    any arguments required by the query; Executes the query and 
+    returns a cursor.
+
+
+##### ops(self, qname, *args)
+    Execute a list of queries specified by an op name. This only 
+    applies to op values that are lists of queries to execute.
+    On error, rollback.
+
+
+##### qlist(self, queries, cursor=None)
+    Execute list of query strings. On error, rollback.
+
+
+##### qmany(self, sql, *args)
+    Just like query, but uses executemany.
+
+
+##### query(self, sql, *args)
+    Execute query with given args; Rollback on error.
+
+
+##### xdata(self, **k)
+    Return a dict containing debug information.
+
+
+##### cat(self, cat)
+    Returns the named SQL query category as a list or a dict (as 
+    defined in configuration).
